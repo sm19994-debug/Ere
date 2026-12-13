@@ -1,0 +1,370 @@
+{
+  "entities": {
+    "BusinessProfile": {
+      "title": "BusinessProfile",
+      "description": "Shop or company GST profile, bank details, and branding URIs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "companyName": { "type": "string" },
+        "businessType": { "type": "string" },
+        "gstNumber": { "type": "string" },
+        "panNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "state": { "type": "string" },
+        "mobile": { "type": "string" },
+        "email": { "type": "string" },
+        "bankName": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "ifscCode": { "type": "string" },
+        "upiId": { "type": "string" },
+        "logoUri": { "type": "string" },
+        "signatureUri": { "type": "string" },
+        "upiQrUri": { "type": "string" },
+        "termsAndConditions": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "companyName", "businessType", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer party with GSTIN, credit limit, and outstanding receivable balance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "gstNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "state": { "type": "string" },
+        "creditLimit": { "type": "number" },
+        "openingBalance": { "type": "number" },
+        "outstandingAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "creditLimit", "openingBalance", "outstandingAmount", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Supplier party with GSTIN and outstanding payables.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "gstNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "state": { "type": "string" },
+        "openingBalance": { "type": "number" },
+        "outstandingDues": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "openingBalance", "outstandingDues", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Inventory product category.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory item with SKU, barcode, HSN, GST rate, pricing, and stock.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
+        "hsnCode": { "type": "string" },
+        "unit": { "type": "string" },
+        "gstRate": { "type": "number" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "openingStock": { "type": "number" },
+        "currentStock": { "type": "number" },
+        "lowStockAlert": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "categoryName", "unit", "gstRate", "purchasePrice", "sellingPrice", "openingStock", "currentStock", "lowStockAlert", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "GST sales document (Invoice, Quotation, Estimate, Delivery Challan, Sale Return, Credit Note).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "docType": { "type": "string", "enum": ["SALE_INVOICE", "QUOTATION", "ESTIMATE", "DELIVERY_CHALLAN", "SALE_RETURN", "CREDIT_NOTE"] },
+        "invoiceNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerGstin": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "customerState": { "type": "string" },
+        "invoiceDateEpochMs": { "type": "integer" },
+        "dueDateEpochMs": { "type": "integer" },
+        "interState": { "type": "boolean" },
+        "subtotal": { "type": "number" },
+        "totalDiscount": { "type": "number" },
+        "cgstTotal": { "type": "number" },
+        "sgstTotal": { "type": "number" },
+        "igstTotal": { "type": "number" },
+        "roundOff": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "status": { "type": "string", "enum": ["PAID", "PARTIAL", "UNPAID"] },
+        "notes": { "type": "string" },
+        "publicShareToken": { "type": "string" },
+        "itemCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "docType", "invoiceNumber", "customerName", "invoiceDateEpochMs", "dueDateEpochMs", "interState", "subtotal", "totalDiscount", "cgstTotal", "sgstTotal", "igstTotal", "roundOff", "grandTotal", "paidAmount", "balanceDue", "status", "itemCount", "createdAt", "updatedAt"]
+    },
+    "InvoiceLineItem": {
+      "title": "InvoiceLineItem",
+      "description": "Line item belonging to an invoice.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "description": { "type": "string" },
+        "hsnCode": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "price": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "taxableAmount": { "type": "number" },
+        "gstAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemName", "quantity", "unit", "price", "discountPercent", "gstRate", "taxableAmount", "gstAmount", "totalAmount", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Purchase Bill, Purchase Order, or Purchase Return.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "docType": { "type": "string", "enum": ["PURCHASE_BILL", "PURCHASE_ORDER", "PURCHASE_RETURN"] },
+        "billNumber": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "supplierGstin": { "type": "string" },
+        "billDateEpochMs": { "type": "integer" },
+        "dueDateEpochMs": { "type": "integer" },
+        "interState": { "type": "boolean" },
+        "subtotal": { "type": "number" },
+        "totalDiscount": { "type": "number" },
+        "cgstTotal": { "type": "number" },
+        "sgstTotal": { "type": "number" },
+        "igstTotal": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "status": { "type": "string", "enum": ["PAID", "PARTIAL", "UNPAID"] },
+        "notes": { "type": "string" },
+        "itemCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "docType", "billNumber", "supplierName", "billDateEpochMs", "dueDateEpochMs", "interState", "subtotal", "totalDiscount", "cgstTotal", "sgstTotal", "igstTotal", "grandTotal", "paidAmount", "balanceDue", "status", "itemCount", "createdAt", "updatedAt"]
+    },
+    "PurchaseLineItem": {
+      "title": "PurchaseLineItem",
+      "description": "Line item belonging to a purchase bill/order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "hsnCode": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "price": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "taxableAmount": { "type": "number" },
+        "gstAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemName", "quantity", "unit", "price", "discountPercent", "gstRate", "taxableAmount", "gstAmount", "totalAmount", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment received from customer or paid to supplier.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "partyType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER"] },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "referenceNumber": { "type": "string" },
+        "amount": { "type": "number" },
+        "mode": { "type": "string", "enum": ["CASH", "UPI", "BANK", "CARD", "CHEQUE"] },
+        "paymentDateEpochMs": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "partyType", "partyId", "partyName", "amount", "mode", "paymentDateEpochMs", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Business expense entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMode": { "type": "string", "enum": ["CASH", "UPI", "BANK", "CARD"] },
+        "expenseDateEpochMs": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "amount", "paymentMode", "expenseDateEpochMs", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Manual accounting double-entry journal voucher.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "voucherNumber": { "type": "string" },
+        "debitAccount": { "type": "string" },
+        "creditAccount": { "type": "string" },
+        "amount": { "type": "number" },
+        "entryDateEpochMs": { "type": "integer" },
+        "narration": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "voucherNumber", "debitAccount", "creditAccount", "amount", "entryDateEpochMs", "createdAt", "updatedAt"]
+    },
+    "PaymentReminder": {
+      "title": "PaymentReminder",
+      "description": "Payment reminder log sent via WhatsApp or Email.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "invoiceId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "amountDue": { "type": "number" },
+        "channel": { "type": "string", "enum": ["WHATSAPP", "EMAIL"] },
+        "message": { "type": "string" },
+        "sentAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerId", "customerName", "amountDue", "channel", "message", "sentAtEpochMs", "createdAt", "updatedAt"]
+    },
+    "StaffUser": {
+      "title": "StaffUser",
+      "description": "Team member role and permission matrix.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "MANAGER", "STAFF"] },
+        "canView": { "type": "boolean" },
+        "canCreate": { "type": "boolean" },
+        "canEdit": { "type": "boolean" },
+        "canDelete": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "role", "canView", "canCreate", "canEdit", "canDelete", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/business_profile/{profileId}": {
+      "schema": { "$ref": "#/entities/BusinessProfile" },
+      "description": "Shop business profile and GST/Bank settings."
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer directory and receivables."
+    },
+    "/users/{userId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Supplier directory and payables."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Products and stock inventory."
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Sales invoices, quotations, estimates, challans, and credit notes."
+    },
+    "/users/{userId}/invoices/{invoiceId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/InvoiceLineItem" },
+      "description": "Line items for an invoice."
+    },
+    "/users/{userId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Purchase bills, orders, and returns."
+    },
+    "/users/{userId}/purchases/{purchaseId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/PurchaseLineItem" },
+      "description": "Line items for a purchase document."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Customer and supplier payment records."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Shop expense records."
+    },
+    "/users/{userId}/journal_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Accounting journal entries."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/PaymentReminder" },
+      "description": "Due payment reminder history."
+    },
+    "/users/{userId}/staff_users/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffUser" },
+      "description": "Staff roles and access permissions."
+    }
+  }
+}
